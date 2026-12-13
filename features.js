@@ -132,11 +132,11 @@
 
   /* ---------- playground: tour the live sites ---------- */
   const SITES = [
-    { id: "scvn", name: "SCORVYN.™", url: "https://scorvyn.shop", note: "Streetwear storefront: numbered drops, Stripe checkout.", d: [1200, 4898], m: [540, 8778] },
-    { id: "qbook", name: "QBooking", url: "https://qbooking.app", note: "Booking pages and a shared schedule for appointment teams.", d: [1200, 3718], m: [540, 9064] },
-    { id: "dieters", name: "Dieters Diet", url: "https://dietersdiet.fit", note: "Meal plans written meal by meal and in grams. Arabic-first.", d: [1200, 5453], m: [540, 12462] },
-    { id: "brim", name: "Brim", url: "https://brim3d.vercel.app/", note: "A 3D design studio that runs in the browser.", d: [1200, 750], m: [540, 1169] },
-    { id: "coco", name: "CocoStudy", url: "https://cocostudy.space/", note: "Turns a lecture or messy notes into a study guide.", d: [1200, 750], m: [540, 1169] },
+    { id: "scvn", name: "SCORVYN.™", url: "https://scorvyn.shop", note: "Streetwear storefront: numbered drops, Stripe checkout.", d: [1200, 3569], m: [540, 5853] },
+    { id: "qbook", name: "QBooking", url: "https://qbooking.app", note: "Booking pages and a shared schedule for appointment teams.", d: [1200, 4541], m: [540, 9064] },
+    { id: "dieters", name: "Dieters Diet", url: "https://dietersdiet.fit", note: "Arabic-first diet plans, starting from a free five-minute nutrition check.", d: [1200, 9603], m: [500, 16383] },
+    { id: "brim", name: "Brim", url: "https://brim3d.vercel.app/", note: "A 3D design studio that runs in the browser.", d: [1200, 900], m: [540, 1169] },
+    { id: "coco", name: "CocoStudy", url: "https://cocostudy.space/", note: "Turns a lecture or messy notes into a study guide.", d: [1200, 900], m: [540, 1169] },
   ];
 
   (function playground() {
