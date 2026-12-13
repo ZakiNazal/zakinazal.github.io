@@ -104,7 +104,7 @@
     },
     { rootMargin: "-45% 0px -50% 0px" }
   );
-  ["work", "stack", "timeline", "about", "contact"].forEach((id) => $("#" + id) && spy.observe($("#" + id)));
+  ["work", "photos", "stack", "timeline", "about", "contact"].forEach((id) => $("#" + id) && spy.observe($("#" + id)));
 
 
   /* ---------- filters (Flip) ---------- */
@@ -254,6 +254,65 @@
       requestAnimationFrame(render);
     };
     requestAnimationFrame(render);
+  }
+
+  /* ---------- photo viewer ----------
+     Each photo is a link to its full-size file, so without JS (or without
+     <dialog>) a click still opens the photo. With them, it opens here. */
+  const box = $("#lightbox");
+  const shots = $$(".photo");
+  if (box && shots.length && typeof box.showModal === "function") {
+    const big = $(".lightbox__img", box);
+    const count = $(".lightbox__count", box);
+    let at = 0;
+    let opener = null;
+
+    const show = (i) => {
+      at = (i + shots.length) % shots.length;
+      const a = shots[at];
+      big.src = a.href;
+      big.width = +a.dataset.w;
+      big.height = +a.dataset.h;
+      big.alt = $("img", a).alt;
+      count.textContent = `${at + 1} of ${shots.length}`;
+      // fetch the neighbours so stepping through doesn't wait on the network
+      [at - 1, at + 1].forEach((j) => { new Image().src = shots[(j + shots.length) % shots.length].href; });
+    };
+
+    shots.forEach((a, i) => a.addEventListener("click", (e) => {
+      e.preventDefault();
+      opener = a;
+      show(i);
+      box.showModal();
+      if (lenis) lenis.stop();
+    }));
+
+    box.addEventListener("close", () => {
+      if (lenis) lenis.start();
+      big.removeAttribute("src");
+      if (opener) opener.focus({ preventScroll: true });
+    });
+
+    $$("[data-go]", box).forEach((b) => b.addEventListener("click", () => show(at + +b.dataset.go)));
+    $("[data-close]", box).addEventListener("click", () => box.close());
+
+    box.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { e.preventDefault(); show(at + 1); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); show(at - 1); }
+    });
+
+    // a click on the dark backdrop (not the photo or the buttons) closes it
+    box.addEventListener("click", (e) => { if (e.target === box) box.close(); });
+
+    // swipe on touch screens
+    let x0 = null;
+    box.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener("touchend", (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 50) show(at + (dx < 0 ? 1 : -1));
+      x0 = null;
+    });
   }
 
   /* ---------- copy email ---------- */

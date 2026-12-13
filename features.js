@@ -266,7 +266,7 @@
   /* ---------- command palette ---------- */
   (function palette() {
     const sections = [
-      ["top", "Top"], ["work", "Projects"], ["playground", "Playground"], ["stack", "Stack"],
+      ["top", "Top"], ["work", "Projects"], ["playground", "Playground"], ["photos", "Photography"], ["stack", "Stack"],
       ["timeline", "Timeline"], ["about", "About"], ["contact", "Contact"],
     ].filter(([id]) => document.getElementById(id));
 
