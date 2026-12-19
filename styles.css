@@ -681,11 +681,13 @@ html.js .nav {
   border-top: 1px solid var(--line-2);
 }
 
+/* same columns and gap as .grid, so its picture lines up with the ones below */
 .proj--wide {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: 1.35fr 1fr;
-  gap: clamp(20px, 3vw, 44px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(16px, 2vw, 28px);
 }
 
 .proj.is-hidden {
@@ -701,10 +703,6 @@ html.js .nav {
   border-radius: 6px;
 }
 
-.proj--wide .proj__cover {
-  aspect-ratio: auto;
-  min-height: 380px;
-}
 
 .proj__cover img {
   width: 100%;
@@ -738,9 +736,6 @@ html.js .nav {
   flex: 1;
 }
 
-.proj--wide .proj__body {
-  justify-content: center;
-}
 
 .proj__top {
   display: flex;
@@ -899,11 +894,6 @@ html.js .nav {
 
   .proj--wide {
     display: flex;
-  }
-
-  .proj--wide .proj__cover {
-    min-height: 0;
-    aspect-ratio: 16 / 10;
   }
 
 }
