@@ -135,6 +135,7 @@
     { id: "scvn", name: "SCORVYN.™", url: "https://scorvyn.shop", note: "Streetwear storefront: numbered drops, Stripe checkout.", d: [1200, 3569], m: [540, 5853] },
     { id: "qbook", name: "QBooking", url: "https://qbooking.app", note: "Booking pages and a shared schedule for appointment teams.", d: [1200, 4541], m: [540, 9064] },
     { id: "dieters", name: "Dieters Diet", url: "https://dietersdiet.fit", note: "Arabic-first diet plans, starting from a free five-minute nutrition check.", d: [1200, 9603], m: [500, 16383] },
+    { id: "hadayakom", name: "Hadayakom 3D", url: "https://hadayakom3d.nazzaly.com/", note: "Personalised 3D-printed gifts from Amman, in Arabic and English.", d: [1200, 5146], m: [540, 6211] },
     { id: "brim", name: "Brim", url: "https://brim3d.vercel.app/", note: "A 3D design studio that runs in the browser.", d: [1200, 900], m: [540, 1169] },
     { id: "coco", name: "CocoStudy", url: "https://cocostudy.space/", note: "Turns a lecture or messy notes into a study guide.", d: [1200, 900], m: [540, 1169] },
   ];
