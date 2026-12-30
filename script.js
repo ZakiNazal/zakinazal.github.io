@@ -104,7 +104,7 @@
     },
     { rootMargin: "-45% 0px -50% 0px" }
   );
-  ["work", "photos", "stack", "timeline", "about", "contact"].forEach((id) => $("#" + id) && spy.observe($("#" + id)));
+  ["work", "games", "photos", "stack", "timeline", "about", "contact"].forEach((id) => $("#" + id) && spy.observe($("#" + id)));
 
 
   /* ---------- filters (Flip) ---------- */
